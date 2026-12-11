@@ -1,25 +1,85 @@
 import Script from 'next/script';
 import Providers from './providers';
 import ViewLog from './ViewLog';
+import StructuredData from './structured-data';
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  OG_IMAGE,
+  GOOGLE_SITE_VERIFICATION,
+} from '../config/seo';
 import './fonts.css';
 import '../index.css';
 import '../App.scss';
 
+// SEO 基础项：标题/描述/关键词/社交分享/规范化链接/抓取指令
+// metadataBase 让下面的相对路径（OG 图、canonical）自动补全为绝对地址
 export const metadata = {
-  title: 'Damons Home',
-  icons: { icon: '/d.png' },
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: '/',
+  },
+  icons: { icon: '/d.png', apple: '/d.png' },
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    locale: 'ar_SA',
+    url: '/',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: OG_IMAGE, width: 1668, height: 590, alt: SITE_NAME }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      // 允许大图预览和完整摘要，搜索结果里展示更充分
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  ...(GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: GOOGLE_SITE_VERIFICATION } }
+    : {}),
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport = {
   width: 'device-width',
   initialScale: 1.0,
+  themeColor: '#ffffff',
 };
 
 // 统计代码自原 index.html 平移（gtag AW / TikTok Pixel / GTM / gtag GA4 / Meta Pixel）
 export default function RootLayout({ children }) {
+  // 默认可被搜索引擎读到的是阿拉伯语正文，lang/dir 必须与正文一致，
+  // 否则 Google 会按英文页处理 RTL 阿语内容。切换语言时 LanguageContext 会再覆盖。
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
       <head>
+        <StructuredData />
         {/* Google tag (gtag.js) */}
         <Script
           async
