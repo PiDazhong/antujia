@@ -5,7 +5,7 @@ import {
   MailFilled,
 } from '@ant-design/icons';
 import useSharkText from '../../hooks/useSharkText';
-import { normalizePhone, toTelHref } from '../../../../utils/phone';
+import { toTelHref } from '../../../../utils/phone';
 import './index.scss';
 
 // 联系信息行图标：填充系（Filled）antd 原生图标，按行顺序依次为 营业时间/地址/电话/邮箱
@@ -65,7 +65,7 @@ const AboutUs = () => {
                         className="about-us__contact-value about-us__contact-link"
                         href={href}
                       >
-                        {telHref ? normalizePhone(text) : text}
+                        {text}
                       </a>
                     ) : (
                       <span className="about-us__contact-value">{text}</span>

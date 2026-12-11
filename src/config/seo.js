@@ -41,12 +41,11 @@ export const absoluteUrl = (path = '/') => `${SITE_URL}${path.startsWith('/') ? 
 
 /**
  * 联系方式（NAP：名称/地址/电话）—— 取自后台 aboutus 模块，必须与 Google Business Profile 完全一致
- * 注意：后台码表里的电话写成了 9660539342342（国家码后多留了本地 0），
- * 这里用标准的 E.164 +966539342342；建议后台也改成一致写法，避免 NAP 不统一
+ * 电话按业务方要求与后台保持一致：9660539342342（未做 E.164 去 0 改写）
  */
 export const CONTACT = {
-  telephone: '+966539342342',
-  telephoneDisplay: '+966 53 934 2342',
+  telephone: '+9660539342342',
+  telephoneDisplay: '9660539342342',
   streetAddress: 'العليا',
   streetAddressEn: 'Olaya',
   addressLocality: 'الرياض',
